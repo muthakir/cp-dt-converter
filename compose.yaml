@@ -1,0 +1,50 @@
+services:
+
+  mongodb:
+    image: mongo:7.0.12
+    container_name: mongodb
+    volumes:
+      - type : volume
+        source: db-data
+        target: /data/db
+    env_file:
+      - ./app/.env
+    networks:
+      - synthmovernt
+
+
+  backend:
+    image: synthmover:0.0.1
+    container_name: SynthMover
+    build:
+      context: ./app
+      dockerfile: dockerfile
+      target: runner
+    ports:
+      - 80:80
+    env_file:
+      - ./app/.env
+    networks:
+      - synthmovernt
+    depends_on:
+      - mongodb
+  
+  mongo-express:
+    image: mongo-express:1.0.2
+    ports:
+      - 8081:8081
+    networks:
+      - synthmovernt
+    container_name: mongo-express
+    environment:
+      - ME_CONFIG_MONGODB_SERVER=mongodb
+    env_file:
+      - ./app/.env
+    depends_on:
+      - mongodb
+
+volumes:
+  db-data:
+
+networks:
+  synthmovernt:
