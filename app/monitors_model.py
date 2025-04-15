@@ -131,6 +131,8 @@ class SelectOptionEvent(BaseModel):
     validate : list[ValidationType] | None = None
     target : TargetType | None = None
     
+    
+    
 class RequestCookie(BaseModel):
     name : str 
     value : str 
