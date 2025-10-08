@@ -1,6 +1,7 @@
 from pydantic import BaseModel
 from enum import Enum
 
+
 class MonitorType(str, Enum): 
     Browser : str = 'BROWSER'
     HTTP : str = 'HTTP'
@@ -207,4 +208,4 @@ class Monitor(BaseModel):
     script : ClickPathScript | HTTPMonitorScript
     tags : list[dict | None] = []
     type : MonitorType
-     
+    

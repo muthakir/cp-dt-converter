@@ -1,0 +1,17 @@
+{
+  "name": "string",
+  "freq": 5,
+  "locations": [
+    "string"
+  ],
+  "manuallyAssignedApps": [
+    "string"
+  ],
+  "script":"// Step - 1\nopen(\"https://sysfos.northerntrust.com\")\nwaitForElementPresent(\"//*[@id=\\\"idp-discovery-username\\\" ]\", \"5000\")\ntypeKeys(\"//*[@id=\\\"idp-discovery-username\\\"]\", \"${username}\")\n\n// Step - 2\nclickAndWait(\"//*[@id=\\\"idp-discovery-submit\\\"]\")\ntypeKeys(\"//*[@id=\\\"okta-signin-password\\\"]\", \"${password}\")\nsetStepName(\"Login Page\")\n\n// Step - 3\nclickAndWait(\"//*[@id=\\\"okta-signin-submit\\\"]\")\nwaitForNoRequest(\"3000\")\nsetStepName(\"Authenticate\")\n\n// Step - 4\nclickAndWait(\"//html\")\npause(\"30000\")\nclick(\"//html\")\nwaitForNoRequest(\"5000\")\nwaitForElementPresent(\"//*[@data-selector=\\\"RateOfReturnEndOfMonth-card\\\"]\")\nassertElementPresent(\"//*[@data-selector=\\\"PositionExposureEndOfMonth-card\\\"]\")\nassertElementPresent(\"//*[@data-selector=\\\"PositionsEndOfMonth-card\\\"]\")\nassertElementPresent(\"//*[@data-selector=\\\"PEExposuresEndOfMonth-card\\\"]\")\nsetStepName(\"Home Page\")\n\n// Step - 5\nopen(\"https://sysfos.northerntrust.com/logout\")\n// clickAndWait(\"//*[contains(text(),\\\"Log Out\\\")]\")\nwaitForNoRequest(\"5000\")\nsetStepName(\"Logout\")\n",
+  "tags": [
+    {
+      "additionalProp1": {}
+    }
+  ],
+  "type": "BROWSER"
+}

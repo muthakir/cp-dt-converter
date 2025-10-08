@@ -350,13 +350,13 @@ def converter(nodes):
             step = converter([node.expression])
         if step:
             steps.append(*step)
-        if result and  result.type in (ValidationTypeType.content_match, ValidationTypeType.element_match):
+        if result and  result['type'] in (ValidationTypeType.content_match, ValidationTypeType.element_match):
             steps.append(result)
         step_number += 1
     return steps
 
 
-def to_clickpath(script : str):
+async def to_clickpath(script : str):
     if type(script) == str:
         # remove environment variable patterns
         no_env_var_patterns = remove_env_var_patterns(
@@ -366,10 +366,15 @@ def to_clickpath(script : str):
             no_env_var_patterns, key_value_to_func_pattern)
        
         program = esprima.parseScript(cleaned).body
+        
         find_call(program)
 
         steps = add_validation(converter(program))
         clickpath = ClickPathScript(events=steps)
+        if len(clickpath.events)== 0: 
+            return {"error": 'incorect JS syntax'}
+        print("***************************")
+        
         return clickpath
         if len(steps) > 0:
 
@@ -393,3 +398,25 @@ def to_clickpath(script : str):
             }
             return monitor
 
+
+async def convert_json_collection_to_clickPath(tests):
+    json_monitors = []
+    for test in tests: 
+        try:
+            clickpath =  await to_clickpath(test.script); 
+            
+            monitor = {
+                "name": test.name,
+                "locations": test.locations,
+                "enabled": False,
+                "frequencyMin": test.frequancy,
+                "manuallyAssignedApps": test.manuallyAssignedApps,
+                "tags": [],
+                "type": test.type,
+                "script": clickpath
+            }
+            json_monitors.append(monitor)
+        except Exception as e:
+            # TODO: return a special type indicating failure for the frontend
+            pass 
+    return  json_monitors
